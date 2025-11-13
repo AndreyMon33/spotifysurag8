@@ -20,30 +20,50 @@ public class Main {
 
         Scanner pedirDato = new Scanner(System.in);
         ArrayList<HashMap<String,Object>>canciones=new ArrayList<>();
-        HashMap<String,Object>cancion=new HashMap<>();
-        while(true){
 
-            System.out.print("Digita el Nombre de la canción: ");
-            cancion.put("Nombre", pedirDato.nextLine());
+        String decision="entrar";
 
-            System.out.print("Digita el Artista de la canción: ");
-            cancion.put("Artista", pedirDato.nextLine());
+        while(!decision.equals("salir")){
 
-            System.out.print("Digita el Genero de la canción: ");
-            cancion.put("Genero", pedirDato.nextLine());
+            System.out.print("Digita salir si quieres salir o de lo contrario digita cualquier cosa apra continuar: ");
+            decision=pedirDato.nextLine();
+            System.out.println("Digitaste" + decision);
 
-            System.out.print("Digita el año de lanzamiento de la canción: ");
-            cancion.put("Añodelanzamiento", pedirDato.nextLine());
+            if (decision.equals("salir")){
+                break;
+            }else {
 
-            System.out.print("Digita la clasificación de edad de la canción: ");
-            cancion.put("ClasificacióndeEdad", pedirDato.nextLine());
+                HashMap<String, Object> cancion = new HashMap<>();
 
-            System.out.print("Digita el ID de la canción: ");
-            cancion.put("ID", pedirDato.nextInt());
+                //Cargando el direccionario
+                System.out.print("Digita el Nombre de la canción: ");
+                cancion.put("Nombre", pedirDato.nextLine());
 
-            System.out.print("Digita la Duración de la canción en minutos: ");
-            cancion.put("Duración", pedirDato.nextDouble());
-            pedirDato.nextLine();
+                System.out.print("Digita el Artista de la canción: ");
+                cancion.put("Artista", pedirDato.nextLine());
+
+                System.out.print("Digita el Genero de la canción: ");
+                cancion.put("Genero", pedirDato.nextLine());
+
+                System.out.print("Digita el año de lanzamiento de la canción: ");
+                cancion.put("Añodelanzamiento", pedirDato.nextLine());
+
+                System.out.print("Digita la clasificación de edad de la canción: ");
+                cancion.put("ClasificacióndeEdad", pedirDato.nextLine());
+
+                System.out.print("Digita el ID de la canción: ");
+                cancion.put("ID", pedirDato.nextInt());
+
+                System.out.print("Digita la Duración de la canción en minutos: ");
+                cancion.put("Duración", pedirDato.nextDouble());
+                pedirDato.nextLine();
+
+                //Cargando la lista
+                canciones.add(cancion);
+                System.out.println("cancion agregada a la lista con exito exitoso 👌");
+                //Mostrando la lista
+                System.out.println(canciones);
+            }
         }
 
     }
